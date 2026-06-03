@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeria – EFA Chapadinha</title>
+    <link rel="icon" type="image/png" href="../images/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --azul:       #1C3A72;
+            --azul-medio: #2554A0;
+            --azul-claro: #4A7EC7;
+            --azul-bg:    #EEF4FB;
+            --amarelo:    #F9C413;
+            --cinza:      #F5F7FA;
+            --borda:      #E2E8F0;
+            --texto:      #1A2540;
+            --medio:      #4A5568;
+            --radius:     14px;
+            --sombra:     0 4px 24px rgba(28,58,114,0.10);
+        }
+
+        html { overflow-x: hidden; }
+        body { font-family: 'Open Sans', sans-serif; color: var(--texto); background: var(--cinza); line-height: 1.7; overflow-x: hidden; }
+
+        /* TOPO */
+        .pagina-topo {
+            background: var(--azul);
+            padding: 52px 28px 56px;
+            text-align: center;
+        }
+        .voltar {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 13px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            margin-bottom: 28px;
+            transition: color 0.2s;
+        }
+        .voltar:hover { color: var(--amarelo); }
+        .rotulo {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(249,196,19,0.15);
+            border: 1px solid rgba(249,196,19,0.3);
+            border-radius: 50px;
+            padding: 7px 18px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--amarelo);
+            margin-bottom: 20px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .pagina-topo h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(22px, 4vw, 36px);
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 14px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .pagina-topo p {
+            font-size: 15px;
+            color: rgba(255,255,255,0.72);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .onda { display: block; background: var(--azul); line-height: 0; }
+        .onda svg { display: block; }
+
+        /* CORPO */
+        .corpo {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 48px 24px 80px;
+        }
+
+        /* GRID */
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .foto-card {
+            background: #fff;
+            border-radius: var(--radius);
+            box-shadow: var(--sombra);
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+        .foto-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 36px rgba(28,58,114,0.18);
+        }
+
+        .foto-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s;
+        }
+        .foto-card:hover img { transform: scale(1.04); }
+
+        .foto-titulo {
+            padding: 14px 16px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--azul);
+            border-top: 3px solid var(--amarelo);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .foto-titulo i { color: var(--amarelo); font-size: 12px; flex-shrink: 0; }
+
+        /* LIGHTBOX */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(8,15,34,0.93);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .lightbox.ativo { display: flex; }
+
+        .lightbox-inner {
+            position: relative;
+            max-width: 1000px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .lightbox img {
+            max-width: 100%;
+            max-height: 80vh;
+            border-radius: 12px;
+            object-fit: contain;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .lightbox-titulo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            color: #fff;
+            text-align: center;
+        }
+
+        .lightbox-fechar {
+            position: fixed;
+            top: 20px; right: 24px;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: #fff;
+            font-size: 20px;
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: background 0.2s;
+        }
+        .lightbox-fechar:hover { background: rgba(249,196,19,0.3); color: var(--amarelo); }
+
+        .lightbox-nav {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: #fff;
+            font-size: 20px;
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: background 0.2s;
+        }
+        .lightbox-nav:hover { background: rgba(249,196,19,0.3); color: var(--amarelo); }
+        .lightbox-prev { left: 16px; }
+        .lightbox-next { right: 16px; }
+
+        footer {
+            background: #080f22;
+            color: rgba(255,255,255,0.45);
+            text-align: center;
+            padding: 22px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .galeria-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+            .foto-card img { height: 160px; }
+            .corpo { padding: 32px 16px 60px; }
+            .lightbox-nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOPO -->
+    <div class="pagina-topo">
+        <a class="voltar" href="../index.html"><i class="fas fa-arrow-left"></i> Voltar ao site</a>
+        <div class="rotulo"><i class="fas fa-images"></i> Fotos</div>
+        <h1>Galeria de Imagens</h1>
+        <p>Momentos da vida na Escola Família Agrícola de Chapadinha.</p>
+    </div>
+
+    <div class="onda" aria-hidden="true">
+        <svg viewBox="0 0 1440 50" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,25 C360,50 1080,0 1440,25 L1440,50 L0,50 Z" fill="#F5F7FA"/>
+        </svg>
+    </div>
+
+    <div class="corpo">
+        <div class="galeria-grid" id="galeriaGrid">
+
+            <div class="foto-card" onclick="abrirLightbox(0)">
+                <img src="imgs/ahc-avaliacao-habilidade-convivencia.jpeg" alt="AHC – Avaliação de Habilidade e Convivência" loading="lazy">
+                <div class="foto-titulo"><i class="fas fa-circle"></i> AHC – Avaliação de Habilidade e Convivência</div>
+            </div>
+
+            <div class="foto-card" onclick="abrirLightbox(1)">
+                <img src="imgs/associacao-dos-estudantes.jpeg" alt="Associação dos Estudantes" loading="lazy">
+                <div class="foto-titulo"><i class="fas fa-circle"></i> Associação dos Estudantes</div>
+            </div>
+
+            <div class="foto-card" onclick="abrirLightbox(2)">
+                <img src="imgs/aula-de-campo-trabalho.jpeg" alt="Aula de Campo – Trabalho" loading="lazy">
+                <div class="foto-titulo"><i class="fas fa-circle"></i> Aula de Campo – Trabalho</div>
+            </div>
+
+            <div class="foto-card" onclick="abrirLightbox(3)">
+                <img src="imgs/comissoes-de-auto-organizacao.jpeg" alt="Comissões de Auto Organização" loading="lazy">
+                <div class="foto-titulo"><i class="fas fa-circle"></i> Comissões de Auto Organização</div>
+            </div>
+
+            <div class="foto-card" onclick="abrirLightbox(4)">
+                <img src="imgs/cursinho.jpeg" alt="Cursinho" loading="lazy">
+                <div class="foto-titulo"><i class="fas fa-circle"></i> Cursinho</div>
+            </div>
+
+            <div class="foto-card" onclick="abrirLightbox(5)">
+                <img src="imgs/ensino.jpeg" alt="Ensino" loading="lazy">
+                <div class="foto-titulo"><i class="fas fa-circle"></i> Ensino</div>
+            </div>
+
+            <div class="foto-card" onclick="abrirLightbox(6)">
+                <img src="imgs/ensino-sala-de-aula.jpeg" alt="Ensino – Sala de Aula" loading="lazy">
+                <div class="foto-titulo"><i class="fas fa-circle"></i> Ensino – Sala de Aula</div>
+            </div>
+
+            <div class="foto-card" onclick="abrirLightbox(7)">
+                <img src="imgs/esporte.jpeg" alt="Esporte" loading="lazy">
+                <div class="foto-titulo"><i class="fas fa-circle"></i> Esporte</div>
+            </div>
+
+            <div class="foto-card" onclick="abrirLightbox(8)">
+                <img src="imgs/estagio-supervisionado.jpeg" alt="Estágio Supervisionado" loading="lazy">
+                <div class="foto-titulo"><i class="fas fa-circle"></i> Estágio Supervisionado</div>
+            </div>
+
+            <div class="foto-card" onclick="abrirLightbox(9)">
+                <img src="imgs/estadia.jpeg" alt="Estadia" loading="lazy">
+                <div class="foto-titulo"><i class="fas fa-circle"></i> Estadia</div>
+            </div>
+
+            <div class="foto-card" onclick="abrirLightbox(10)">
+                <img src="imgs/experiencia.jpeg" alt="Experiência" loading="lazy">
+                <div class="foto-titulo"><i class="fas fa-circle"></i> Experiência</div>
+            </div>
+
+            <div class="foto-card" onclick="abrirLightbox(11)">
+                <img src="imgs/extensao-visita-as-familias.jpeg" alt="Extensão – Visita às Famílias" loading="lazy">
+                <div class="foto-titulo"><i class="fas fa-circle"></i> Extensão – Visita às Famílias</div>
+            </div>
+
+            <div class="foto-card" onclick="abrirLightbox(12)">
+                <img src="imgs/foto-antiga-da-escola.png" alt="Foto Antiga da Escola" loading="lazy">
+                <div class="foto-titulo"><i class="fas fa-circle"></i> Foto Antiga da Escola</div>
+            </div>
+
+            <div class="foto-card" onclick="abrirLightbox(13)">
+                <img src="imgs/frente-da-escola.jpeg" alt="Frente da Escola" loading="lazy">
+                <div class="foto-titulo"><i class="fas fa-circle"></i> Frente da Escola</div>
+            </div>
+
+            <div class="foto-card" onclick="abrirLightbox(14)">
+                <img src="imgs/intervencoes-palestra.jpeg" alt="Intervenções – Palestra" loading="lazy">
+                <div class="foto-titulo"><i class="fas fa-circle"></i> Intervenções – Palestra</div>
+            </div>
+
+            <div class="foto-card" onclick="abrirLightbox(15)">
+                <img src="imgs/metodologias-ativas.jpeg" alt="Metodologias Ativas" loading="lazy">
+                <div class="foto-titulo"><i class="fas fa-circle"></i> Metodologias Ativas</div>
+            </div>
+
+            <div class="foto-card" onclick="abrirLightbox(16)">
+                <img src="imgs/pesquisa-laboratorio.jpeg" alt="Pesquisa – Laboratório" loading="lazy">
+                <div class="foto-titulo"><i class="fas fa-circle"></i> Pesquisa – Laboratório</div>
+            </div>
+
+            <div class="foto-card" onclick="abrirLightbox(17)">
+                <img src="imgs/trabalhos-de-grupo.jpeg" alt="Trabalhos de Grupo" loading="lazy">
+                <div class="foto-titulo"><i class="fas fa-circle"></i> Trabalhos de Grupo</div>
+            </div>
+
+            <div class="foto-card" onclick="abrirLightbox(18)">
+                <img src="imgs/visita-de-estudo.jpeg" alt="Visita de Estudo" loading="lazy">
+                <div class="foto-titulo"><i class="fas fa-circle"></i> Visita de Estudo</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox" onclick="fecharSeForFundo(event)">
+        <button class="lightbox-fechar" onclick="fecharLightbox()" aria-label="Fechar"><i class="fas fa-times"></i></button>
+        <button class="lightbox-nav lightbox-prev" onclick="navLightbox(-1)" aria-label="Anterior"><i class="fas fa-chevron-left"></i></button>
+        <button class="lightbox-nav lightbox-next" onclick="navLightbox(1)" aria-label="Próxima"><i class="fas fa-chevron-right"></i></button>
+        <div class="lightbox-inner">
+            <img id="lightboxImg" src="" alt="">
+            <div class="lightbox-titulo" id="lightboxTitulo"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 Escola Família Agrícola de Chapadinha · CNPJ 27.097.229/0017-00 · Nova Venécia/ES</p>
+    </footer>
+
+    <script>
+        const cards = Array.from(document.querySelectorAll('.foto-card'));
+        let atual = 0;
+
+        function abrirLightbox(index) {
+            atual = index;
+            atualizar();
+            document.getElementById('lightbox').classList.add('ativo');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function fecharLightbox() {
+            document.getElementById('lightbox').classList.remove('ativo');
+            document.body.style.overflow = '';
+        }
+
+        function fecharSeForFundo(e) {
+            if (e.target === document.getElementById('lightbox')) fecharLightbox();
+        }
+
+        function navLightbox(dir) {
+            atual = (atual + dir + cards.length) % cards.length;
+            atualizar();
+        }
+
+        function atualizar() {
+            const img   = cards[atual].querySelector('img');
+            const titulo = cards[atual].querySelector('.foto-titulo').textContent.trim();
+            document.getElementById('lightboxImg').src = img.src;
+            document.getElementById('lightboxImg').alt = img.alt;
+            document.getElementById('lightboxTitulo').textContent = titulo;
+        }
+
+        document.addEventListener('keydown', e => {
+            const lb = document.getElementById('lightbox');
+            if (!lb.classList.contains('ativo')) return;
+            if (e.key === 'Escape')      fecharLightbox();
+            if (e.key === 'ArrowLeft')  navLightbox(-1);
+            if (e.key === 'ArrowRight') navLightbox(1);
+        });
+    </script>
+
+</body>
+</html>
