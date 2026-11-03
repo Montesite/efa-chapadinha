@@ -1,0 +1,9 @@
+# Títulos dos documentos desta pasta (opcional).
+# Formato:  nome-do-arquivo.pdf | Título | Descrição curta
+# Arquivos que não estiverem aqui aparecem no site com o nome do arquivo.
+# No site, o arquivo mais recente aparece sempre primeiro.
+termo aditivo TC 009-2017.pdf | 10º Termo Aditivo – Termo de Colaboração nº 009/2017 | Readequação dos recursos financeiros para o exercício de 2026 – publicado no DOE-ES de 13/03/2026
+termo-de-fomento-sedu-mepes-chapadinha-2026.pdf | Termo de Fomento SEDU/MEPES/EFA Chapadinha | Emenda parlamentar da Dep. Estadual Raquel Lessa – assinado
+termo-aditivo-prazo-obra-ampliacao-sedu.pdf | Termo Aditivo de Prazo – Obra de Ampliação | 1º Termo Aditivo de prazo da obra de ampliação via SEDU
+relatorio-obras-ampliacao-sedu.pdf | Relatório das Obras de Ampliação | Relatório parcial de execução das obras de ampliação via SEDU
+resumo-parcerias-mepes-sedu-2025.pdf | Resumo das Parcerias MEPES/SEDU | Resumo de Termos de Fomento, convênios e aditivos – 2025

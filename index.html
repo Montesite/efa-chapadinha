@@ -1153,6 +1153,8 @@
         }
 
         .play-btn {
+            position: relative;
+            z-index: 1;
             width: 62px;
             height: 62px;
             background: var(--amarelo);
@@ -1163,12 +1165,30 @@
             font-size: 22px;
             color: var(--azul-escuro);
             transition: var(--transicao);
+            box-shadow: 0 4px 16px rgba(0,0,0,.35);
         }
 
         .video-thumb:hover .play-btn {
             transform: scale(1.1);
             background: var(--amarelo-dark);
         }
+
+        .video-thumb video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: #000;
+        }
+
+        /* Vídeos gravados em modo retrato — mostra o quadro completo, centralizado, sem cortar */
+        .video-thumb video.video-vertical {
+            object-fit: contain;
+        }
+
+        .video-thumb.playing .play-btn { display: none; }
+        .video-thumb.playing video { cursor: default; }
 
         .video-body { padding: 22px; }
 
@@ -1882,8 +1902,8 @@
                 <a href="#cursos">Cursos</a>
                 <a href="#historia">História</a>
                 <a href="#depoimentos">Depoimentos</a>
-                <a href="transparencia/index.html">Transparência</a>
-                <a href="transparencia/plano-de-trabalho.html">Arquivos</a>
+                <a href="transparencia/">Transparência</a>
+                <a href="transparencia/plano-de-trabalho.php">Arquivos</a>
                 <a href="galeria/index.html">Galeria</a>
                 <a href="https://escolafamiliaagricolachapadinha.blogspot.com" target="_blank" rel="noopener noreferrer">Blog</a>
                 <a href="#contato" class="nav-cta">Contato</a>
@@ -1904,8 +1924,8 @@
         <a href="#cursos">Cursos</a>
         <a href="#historia">Nossa história</a>
         <a href="#depoimentos">Depoimentos</a>
-        <a href="transparencia/index.html">Transparência</a>
-        <a href="transparencia/plano-de-trabalho.html">Arquivos</a>
+        <a href="transparencia/">Transparência</a>
+        <a href="transparencia/plano-de-trabalho.php">Arquivos</a>
         <a href="galeria/index.html">Galeria</a>
         <a href="https://escolafamiliaagricolachapadinha.blogspot.com" target="_blank" rel="noopener noreferrer">Blog</a>
         <a href="#contato">Contato</a>
@@ -2333,41 +2353,98 @@
 
             <div class="grid-videos fade-up">
                 <div class="card-video">
-                    <div class="video-thumb" role="img" aria-label="Depoimento em vídeo de ex-estudante">
-                        <div class="play-btn" aria-hidden="true">
-                            <i class="fas fa-play"></i>
-                        </div>
+                    <div class="video-thumb" aria-label="Depoimento em vídeo de ex-estudante">
+                        <video src="videos/depoimento-1.mp4" preload="metadata" playsinline></video>
+                        <div class="play-btn" aria-hidden="true"><i class="fas fa-play"></i></div>
                     </div>
                     <div class="video-body">
                         <div class="video-tag"><i class="fas fa-star" aria-hidden="true"></i> Depoimento</div>
                         <h3>Relato de ex-estudante</h3>
-                        <p>A formação na EFA e como ela transformou minha trajetória no campo.</p>
+                        <p>Vidas transformadas pela educação do campo na EFA Chapadinha.</p>
                     </div>
                 </div>
 
                 <div class="card-video">
-                    <div class="video-thumb" role="img" aria-label="Depoimento em vídeo de ex-estudante">
-                        <div class="play-btn" aria-hidden="true">
-                            <i class="fas fa-play"></i>
-                        </div>
+                    <div class="video-thumb" aria-label="Depoimento em vídeo de ex-estudante">
+                        <video src="videos/depoimento-2.mp4" preload="metadata" playsinline></video>
+                        <div class="play-btn" aria-hidden="true"><i class="fas fa-play"></i></div>
                     </div>
                     <div class="video-body">
                         <div class="video-tag"><i class="fas fa-star" aria-hidden="true"></i> Depoimento</div>
                         <h3>Relato de ex-estudante</h3>
-                        <p>Da EFA para a gestão da propriedade familiar — um caminho de protagonismo.</p>
+                        <p>Vidas transformadas pela educação do campo na EFA Chapadinha.</p>
                     </div>
                 </div>
 
                 <div class="card-video">
-                    <div class="video-thumb" role="img" aria-label="Depoimento em vídeo de ex-estudante">
-                        <div class="play-btn" aria-hidden="true">
-                            <i class="fas fa-play"></i>
-                        </div>
+                    <div class="video-thumb" aria-label="Depoimento em vídeo de ex-estudante">
+                        <video src="videos/depoimento-3.mp4" preload="metadata" playsinline></video>
+                        <div class="play-btn" aria-hidden="true"><i class="fas fa-play"></i></div>
                     </div>
                     <div class="video-body">
                         <div class="video-tag"><i class="fas fa-star" aria-hidden="true"></i> Depoimento</div>
                         <h3>Relato de ex-estudante</h3>
-                        <p>Como a Pedagogia da Alternância me ensinou a valorizar minhas raízes.</p>
+                        <p>Vidas transformadas pela educação do campo na EFA Chapadinha.</p>
+                    </div>
+                </div>
+
+                <div class="card-video">
+                    <div class="video-thumb" aria-label="Depoimento em vídeo de ex-estudante">
+                        <video src="videos/depoimento-4.mp4" preload="metadata" playsinline></video>
+                        <div class="play-btn" aria-hidden="true"><i class="fas fa-play"></i></div>
+                    </div>
+                    <div class="video-body">
+                        <div class="video-tag"><i class="fas fa-star" aria-hidden="true"></i> Depoimento</div>
+                        <h3>Relato de ex-estudante</h3>
+                        <p>Vidas transformadas pela educação do campo na EFA Chapadinha.</p>
+                    </div>
+                </div>
+
+                <div class="card-video">
+                    <div class="video-thumb" aria-label="Depoimento em vídeo de ex-estudante">
+                        <video src="videos/depoimento-5.mp4" preload="metadata" playsinline></video>
+                        <div class="play-btn" aria-hidden="true"><i class="fas fa-play"></i></div>
+                    </div>
+                    <div class="video-body">
+                        <div class="video-tag"><i class="fas fa-star" aria-hidden="true"></i> Depoimento</div>
+                        <h3>Relato de ex-estudante</h3>
+                        <p>Vidas transformadas pela educação do campo na EFA Chapadinha.</p>
+                    </div>
+                </div>
+
+                <div class="card-video">
+                    <div class="video-thumb" aria-label="Depoimento em vídeo de ex-estudante">
+                        <video src="videos/depoimento-6.mp4" preload="metadata" playsinline></video>
+                        <div class="play-btn" aria-hidden="true"><i class="fas fa-play"></i></div>
+                    </div>
+                    <div class="video-body">
+                        <div class="video-tag"><i class="fas fa-star" aria-hidden="true"></i> Depoimento</div>
+                        <h3>Relato de ex-estudante</h3>
+                        <p>Vidas transformadas pela educação do campo na EFA Chapadinha.</p>
+                    </div>
+                </div>
+
+                <div class="card-video">
+                    <div class="video-thumb" aria-label="Depoimento em vídeo de ex-estudante">
+                        <video class="video-vertical" src="videos/depoimento-7.mp4" preload="metadata" playsinline></video>
+                        <div class="play-btn" aria-hidden="true"><i class="fas fa-play"></i></div>
+                    </div>
+                    <div class="video-body">
+                        <div class="video-tag"><i class="fas fa-star" aria-hidden="true"></i> Depoimento</div>
+                        <h3>Relato de ex-estudante</h3>
+                        <p>Vidas transformadas pela educação do campo na EFA Chapadinha.</p>
+                    </div>
+                </div>
+
+                <div class="card-video">
+                    <div class="video-thumb" aria-label="Depoimento em vídeo de ex-estudante">
+                        <video class="video-vertical" src="videos/depoimento-8.mp4" preload="metadata" playsinline></video>
+                        <div class="play-btn" aria-hidden="true"><i class="fas fa-play"></i></div>
+                    </div>
+                    <div class="video-body">
+                        <div class="video-tag"><i class="fas fa-star" aria-hidden="true"></i> Depoimento</div>
+                        <h3>Relato de ex-estudante</h3>
+                        <p>Vidas transformadas pela educação do campo na EFA Chapadinha.</p>
                     </div>
                 </div>
             </div>
@@ -2724,6 +2801,18 @@
             document.body.style.overflow = '';
         }
         document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharLightbox(); });
+
+        // Depoimentos em vídeo — clique para tocar
+        document.querySelectorAll('.video-thumb').forEach(thumb => {
+            const video = thumb.querySelector('video');
+            if (!video) return;
+            thumb.addEventListener('click', () => {
+                if (thumb.classList.contains('playing')) return;
+                thumb.classList.add('playing');
+                video.setAttribute('controls', '');
+                video.play();
+            });
+        });
     </script>
 </body>
 </html>

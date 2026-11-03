@@ -1,0 +1,10 @@
+# Títulos dos documentos desta pasta (opcional).
+# Formato:  nome-do-arquivo.pdf | Título | Descrição curta
+# Arquivos que não estiverem aqui aparecem no site com o nome do arquivo.
+# No site, o arquivo mais recente aparece sempre primeiro.
+calendario-escolar-2026.pdf | Calendário Escolar 2026 | Calendário oficial das atividades escolares do ano de 2026
+historico-escolar.pdf | Histórico Escolar | Modelo de histórico escolar da EFA Chapadinha
+pai-efac-2026-2030.pdf | PAI EFAC 2026–2030 | Plano de Ação Institucional da EFA Chapadinha para o período 2026–2030
+pdi.pdf | PDI – Plano de Desenvolvimento Institucional | Documento de planejamento estratégico e desenvolvimento institucional
+plano-de-curso-efa-chapadinha.pdf | Plano de Curso – EFA Chapadinha | Estrutura curricular e pedagógica do Curso Técnico em Agropecuária
+regimento-interno-efa-chapadinha.pdf | Regimento Interno – EFA Chapadinha | Normas e regulamentos internos da Escola Família Agrícola de Chapadinha

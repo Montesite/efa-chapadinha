@@ -1,0 +1,4 @@
+# Arquivos de controle (_titulos.txt) não ficam acessíveis pelo navegador
+<FilesMatch "^_">
+    Require all denied
+</FilesMatch>

@@ -1,0 +1,5 @@
+# Títulos dos documentos desta pasta (opcional).
+# Formato:  nome-do-arquivo.pdf | Título | Descrição curta
+# Arquivos que não estiverem aqui aparecem no site com o nome do arquivo.
+# No site, o arquivo mais recente aparece sempre primeiro.
+plano-de-trabalho-vila-pavao-2025.pdf | Plano de Trabalho – Vila Pavão 2025 | Plano de trabalho atual 2025 – Vila Pavão – assinado

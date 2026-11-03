@@ -1,4 +1,4 @@
-DirectoryIndex index.html index.htm
+DirectoryIndex index.html index.php index.htm
 Options -Indexes
 
 <IfModule mod_rewrite.c>
@@ -7,6 +7,16 @@ Options -Indexes
 
     # Redireciona /transparencia para /transparencia/
     RewriteRule ^transparencia$ transparencia/ [R=301,L]
+
+    # Transparência virou PHP (lista de documentos automática) — URLs antigas
+    RewriteRule ^transparencia/index\.html$ /transparencia/ [R=301,L]
+    RewriteRule ^transparencia/plano-de-trabalho\.html$ /transparencia/plano-de-trabalho.php [R=301,L]
+
+    # PDFs foram organizados em subpastas de docs/ — links antigos continuam funcionando
+    RewriteRule ^transparencia/docs/(plano-de-trabalho-nova-venecia-2026|termo-de-colaboracao-2026)\.pdf$ /transparencia/docs/nova-venecia/$1.pdf [R=301,L]
+    RewriteRule ^transparencia/docs/(plano-de-trabalho-vila-pavao-2025)\.pdf$ /transparencia/docs/vila-pavao/$1.pdf [R=301,L]
+    RewriteRule ^transparencia/docs/(termo-de-fomento-sedu-mepes-chapadinha-2026|termo-aditivo-prazo-obra-ampliacao-sedu|relatorio-obras-ampliacao-sedu|resumo-parcerias-mepes-sedu-2025)\.pdf$ /transparencia/docs/sedu/$1.pdf [R=301,L]
+    RewriteRule ^transparencia/docs/(calendario-escolar-2026|historico-escolar|pai-efac-2026-2030|pdi|plano-de-curso-efa-chapadinha|regimento-interno-efa-chapadinha)\.pdf$ /transparencia/docs/institucionais/$1.pdf [R=301,L]
 </IfModule>
 
 # Cache de arquivos estáticos

@@ -1,0 +1,6 @@
+# Títulos dos documentos desta pasta (opcional).
+# Formato:  nome-do-arquivo.pdf | Título | Descrição curta
+# Arquivos que não estiverem aqui aparecem no site com o nome do arquivo.
+# No site, o arquivo mais recente aparece sempre primeiro.
+plano-de-trabalho-nova-venecia-2026.pdf | Plano de Trabalho – Nova Venécia 2026 | Plano de trabalho atual – 1º ano de 2026 – assinado
+termo-de-colaboracao-2026.pdf | Termo de Colaboração nº 02 – 2026 | Termo de Colaboração nº 02/2026 – MEPES – assinado
